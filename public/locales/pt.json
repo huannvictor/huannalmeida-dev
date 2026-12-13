@@ -20,7 +20,7 @@
     "badgeStack": "TypeScript, React, Node, Python",
     "title": "Desenvolvedor Full Stack Júnior",
     "fullname": "Huann Almeida",
-    "text": "Desenvolvedor focado em aplicações web modernas com React, Next.js e Node.js, além de automações inteligentes em Python que eliminam tarefas repetitivas e otimizam processos operacionais.",
+    "text": "Desenvolvedor focado em aplicações fullstack modernas com React, Next.js e Node.js (entre outras), além de automações inteligentes em Python que eliminam tarefas repetitivas e otimizam processos operacionais.",
     "invitation": "Engenharia prática gerando eficiência real para o seu negócio.",
     "btnContact": "Fale Comigo",
     "downloadCV": "Download CV",
@@ -41,7 +41,7 @@
       "title": "Transição consistente, maturidade profissional e foco em resultados",
       "content": [
         "Com mais de 6 anos de vivência corporativa na Editora Construir, fiz uma transição consistente para a tecnologia, unindo visão prática de processos e negócios à engenharia de software.",
-        "Graduado em Análise e Desenvolvimento de Sistemas (Wyden) e pós-graduando com MBAs em Engenharia de Software e em Cibersegurança (FAMEF). Atuo no desenvolvimento de soluções web modernas (React, Next.js, Node.js, NestJS) e rotinas de automação e RPA com Python.",
+        "Graduado em Análise e Desenvolvimento de Sistemas (Wyden) e pós-graduando com MBAs em Engenharia de Software e em Administração de Banco de Dados (FAMEF). Atuo no desenvolvimento de soluções web modernas (React, Next.js, Node.js, NestJS) e rotinas de automação e RPA com Python.",
         "Liderei squad voluntário na Skill Labs e desenvolvi automações que reduziram em mais de 80% o tempo gasto em tarefas manuais na Editora Construir, com foco em código limpo, estabilidade e valor direto para a equipe."
       ]
     },
@@ -62,8 +62,12 @@
       "experience": "experiência"
     },
     "skills": {
-      "title": "Minhas Habilidades",
-      "skills": "Skills",
+      "title": "Habilidades que venho desenvolvendo",
+      "content": [
+        "No dia a dia de código, trabalho principalmente com React, Next.js, TypeScript e Node.js (NestJS e Fastify), além de PostgreSQL, Docker e automações em Python para resolver tarefas repetitivas. Na formação DiverseDEV da Ada Tech, venho reforçando também a base de estruturas de dados e lógica em JavaScript, além de praticar especificação técnica, testes e desenvolvimento assistido por IA.",
+        "Antes de migrar de vez para a programação, passei mais de seis anos lidando com rotina comercial e operacional. Isso me ajudou a entender bem o lado de quem usa o sistema, organizar prioridades e conversar de forma direta com pessoas técnicas e não técnicas.",
+        "Gosto de trabalhar em equipe, revisar código com calma (inclusive o que é gerado com ajuda de IA) e aprender na prática. Tanto na liderança de um squad voluntário quanto nos projetos em grupo da formação, o que mais me motiva é tirar ideias do papel junto com o time e entregar algo que funcione bem de verdade."
+      ],
       "tools": "Ferramentas"
     }
   },
@@ -120,22 +124,26 @@
       "Education": {
         "ADS": "Análise e Desenvolvimento de Sistemas (Graduação Concluída)",
         "MBASoftware": "MBA em Engenharia de Software (Em andamento)",
-        "MBACyber": "MBA em Cibersegurança (Em andamento)",
+        "MBADatabase": "MBA em Administração de Banco de Dados (Em andamento)",
         "Complementary": "Formações Complementares",
         "Years": {
           "ADS": "2024 - 2026 • Wyden",
           "MBASoftware": "2026 - 2027 • FAMEF",
-          "MBACyber": "2026 - 2027 • FAMEF",
+          "MBADatabase": "2026 - 2027 • FAMEF",
           "Complementary": "2022 - 2026"
         }
       },
       "Experience": {
+        "DiverseDev": "DiverseDev - Formação prática em desenvolvimento com IA",
+        "CodingTank": "Coding Tank DiverseDEV 2026 (JavaScript)",
         "Automation": "Desenvolvedor de Automação & Assistente Comercial",
         "Assistant": "Assistente Comercial & Operações",
         "TechLead": "Tech Lead Front-End (Squad de Voluntários)",
         "JuniorSkillLabs": "Desenvolvedor Front-End Voluntário",
         "JuniorOrganize": "Desenvolvedor Front-End (Angular)",
         "Years": {
+          "DiverseDev": "Nov 2026 - Mar 2027 (Em andamento)",
+          "CodingTank": "Out 2026",
           "Automation": "Nov 2024 - Jun 2026",
           "Assistant": "Mai 2018 - Jun 2026",
           "TechLead": "Jan 2024 - Jun 2024",
@@ -143,13 +151,6 @@
           "JuniorOrganize": "Dez 2022 - Fev 2023"
         }
       }
-    },
-    "Skills": {
-      "Languages": "Linguagens: TypeScript, JavaScript, Python, SQL",
-      "Frontend": "Front-end: React 19, Next.js, Tailwind CSS, Radix UI, Zustand",
-      "Backend": "Back-end: Node.js, NestJS, Fastify, APIs RESTful, WebSockets",
-      "Automation": "Automação & RPA: Python, Pandas, Regex, BeautifulSoup, Playwright",
-      "DatabaseDevOps": "Bancos & DevOps: PostgreSQL, Prisma ORM, Docker, Git, CI/CD"
     },
     "Projects": {
       "Aparatus": "Plataforma web full stack desenvolvida com Next.js 16, React 19, TypeScript, Tailwind v4 e Prisma 7 com PostgreSQL. Conta com autenticação moderna (better-auth), dashboard analítico responsivo e arquitetura modular.",

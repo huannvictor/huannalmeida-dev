@@ -153,9 +153,11 @@
       }
     },
     "Projects": {
+      "AuditTrace": "Plataforma de riscos e auditoria em compras B2B (DiverseDEV). No back-end, desenvolvi a Central de Alertas em JS puro usando closures para garantir a estrutura FIFO, tipagem via JSDoc e prática de CI/CD em equipe.",
       "Aparatus": "Plataforma web full stack desenvolvida com Next.js 16, React 19, TypeScript, Tailwind v4 e Prisma 7 com PostgreSQL. Conta com autenticação moderna (better-auth), dashboard analítico responsivo e arquitetura modular.",
       "FSWDonalds": "Aplicação full stack de autoatendimento para pedidos em restaurantes, desenvolvida com Next.js 15, React 19, Server Actions, PostgreSQL, Prisma e Radix UI. Interface mobile-first fluida e interativa.",
       "Gam3rStoreBackend": "API RESTful corporativa para e-commerce desenvolvida em NestJS e TypeScript, aplicando Clean Architecture e princípios SOLID. Inclui autenticação, PostgreSQL via Prisma, containerização Docker e testes automatizados (Jest e Supertest E2E).",
+      "VelozMartMPS": "Proposta técnica de priorização de pedidos em tempo real desenvolvida durante o Coding Tank DiverseDEV, unindo Max-Heap global e buffer de doca com Insertion Sort.",
       "NLWExpertPolls": "Sistema de votação em tempo real desenvolvido em Node.js com Fastify e WebSockets. Utiliza Redis Pub/Sub para publicação de resultados instantâneos, PostgreSQL para persistência e validação estrita com Zod.",
       "PricePulseAI": "Orquestrador multiagente inteligente em Python com protocolo MCP (Model Context Protocol), interface desktop CustomTkinter e banco PostgreSQL. Monitora variações de preços e dispara análises automatizadas.",
       "CommercialFlowBot": "RPA em Python para triagem automatizada e extração estruturada de dados de centenas de documentos PDF via Regex. Reduziu em mais de 80% o retrabalho operacional na Editora Construir.",

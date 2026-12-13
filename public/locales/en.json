@@ -153,9 +153,11 @@
       }
     },
     "Projects": {
+      "AuditTrace": "B2B procurement risk and audit platform (DiverseDEV). On the back-end, I built the Alerts Center in plain JS using closures to enforce the FIFO structure, JSDoc comments for type safety without TypeScript, and team CI/CD workflows.",
       "Aparatus": "Full-stack web platform built with Next.js 16, React 19, TypeScript, Tailwind v4, and Prisma 7 with PostgreSQL. Features modern authentication (better-auth), responsive analytics dashboard, and modular architecture.",
       "FSWDonalds": "Full-stack self-service restaurant ordering system built with Next.js 15, React 19, Server Actions, PostgreSQL, Prisma, and Radix UI. Fluid, interactive mobile-first user experience.",
       "Gam3rStoreBackend": "Enterprise RESTful e-commerce API built with NestJS and TypeScript following Clean Architecture and SOLID principles. Features authentication, PostgreSQL via Prisma, Docker containerization, and automated tests (Jest & Supertest E2E).",
+      "VelozMartMPS": "Real-time order prioritization technical proposal developed during the DiverseDEV Coding Tank, combining a global Max-Heap with an Insertion Sort dock buffer.",
       "NLWExpertPolls": "Real-time voting system built with Node.js, Fastify, and WebSockets. Uses Redis Pub/Sub for instant score propagation, PostgreSQL for persistence, and strict runtime validation with Zod.",
       "PricePulseAI": "Intelligent multi-agent orchestrator in Python using the Model Context Protocol (MCP), CustomTkinter desktop UI, and PostgreSQL. Monitors price fluctuations and triggers automated analysis.",
       "CommercialFlowBot": "Python RPA for automated screening and structured data extraction from hundreds of PDF documents using Regex. Reduced manual operational rework by over 80% at Editora Construir.",

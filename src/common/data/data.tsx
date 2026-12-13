@@ -181,6 +181,15 @@ export const getProjectData = async (): Promise<ProjectData[]> => {
 	const p = await getTranslations("Data.Projects");
 	return [
 		{
+			image: "/work/audittrace.png",
+			category: "React / Express",
+			techArea: "fullstack",
+			name: "AuditTrace",
+			description: p("AuditTrace"),
+			link: "https://audittrace.github.io/",
+			github: "https://github.com/AuditTrace/core",
+		},
+		{
 			image: "/work/aparatus.png",
 			category: "Next.js 16",
 			techArea: "fullstack",
@@ -206,6 +215,15 @@ export const getProjectData = async (): Promise<ProjectData[]> => {
 			description: p("Gam3rStoreBackend"),
 			link: null,
 			github: "https://github.com/huannvictor/backend",
+		},
+		{
+			image: "/work/velozmart-mps.png",
+			category: "Algorithms",
+			techArea: "backend",
+			name: "VelozMart MPS",
+			description: p("VelozMartMPS"),
+			link: null,
+			github: "https://github.com/huannvictor/DiverseDev",
 		},
 		{
 			image: "/work/PricePulseAI.png",

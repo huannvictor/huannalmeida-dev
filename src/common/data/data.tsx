@@ -75,6 +75,16 @@ export const getQualificationData = async () => {
 			title: q("experience"),
 			data: [
 				{
+					company: "Ada Tech • Mercado Eletrônico",
+					role: d("Experience.DiverseDev"),
+					years: d("Experience.Years.DiverseDev"),
+				},
+				{
+					company: "Ada Tech • Mercado Eletrônico",
+					role: d("Experience.CodingTank"),
+					years: d("Experience.Years.CodingTank"),
+				},
+				{
 					company: "Editora Construir",
 					role: d("Experience.Automation"),
 					years: d("Experience.Years.Automation"),
@@ -111,8 +121,8 @@ export const getQualificationData = async () => {
 				},
 				{
 					university: "FAMEF",
-					qualification: d("Education.MBACyber"),
-					years: d("Education.Years.MBACyber"),
+					qualification: d("Education.MBADatabase"),
+					years: d("Education.Years.MBADatabase"),
 				},
 				{
 					university: "Wyden",
@@ -132,19 +142,8 @@ export const getQualificationData = async () => {
 
 export const getSkillData = async (): Promise<SkillData[]> => {
 	const s = await getTranslations("About.skills");
-	const d = await getTranslations("Data.Skills");
 
 	return [
-		{
-			title: s("skills"),
-			data: [
-				{ name: d("Languages") },
-				{ name: d("Frontend") },
-				{ name: d("Backend") },
-				{ name: d("Automation") },
-				{ name: d("DatabaseDevOps") },
-			],
-		},
 		{
 			title: s("tools"),
 			data: [

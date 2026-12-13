@@ -41,7 +41,7 @@
       "title": "Consistent transition, professional maturity, and focus on results",
       "content": [
         "With over 6 years of corporate experience at Editora Construir, I made a structured transition into technology, combining business acumen with software engineering to solve practical problems.",
-        "Graduated in Systems Analysis and Development (Wyden) and currently pursuing MBAs in Software Engineering and Cybersecurity (FAMEF). Experienced in modern web development (React, Next.js, Node.js, NestJS) and Python automation routines.",
+        "Graduated in Systems Analysis and Development (Wyden) and currently pursuing MBAs in Software Engineering and Database Administration (FAMEF). Experienced in modern web development (React, Next.js, Node.js, NestJS) and Python automation routines.",
         "Led a volunteer development squad at Skill Labs and built automations that reduced manual task time by over 80% at Editora Construir, prioritizing clean code, stability, and direct team impact."
       ]
     },
@@ -62,8 +62,12 @@
       "experience": "experience"
     },
     "skills": {
-      "title": "My Skills",
-      "skills": "Skills",
+      "title": "Skills I've been building",
+      "content": [
+        "In my day-to-day coding, I mainly work with React, Next.js, TypeScript, and Node.js (NestJS and Fastify), along with PostgreSQL, Docker, and Python scripts to automate repetitive work. Through Ada Tech's DiverseDEV program, I've also been strengthening my foundations in JavaScript logic and data structures, while practicing technical specs, testing, and AI-assisted development.",
+        "Before moving full-time into software development, I spent over six years working in commercial and operations roles. That background helps me see things from the user's side, keep work organized, and communicate clearly with both technical and non-technical teammates.",
+        "I enjoy working in a team, reviewing code carefully (including AI-assisted code), and learning by building. Whether leading a volunteer squad or collaborating on group projects in the program, what I enjoy most is turning ideas into working software together."
+      ],
       "tools": "Tools"
     }
   },
@@ -120,22 +124,26 @@
       "Education": {
         "ADS": "Systems Analysis and Development (Graduated)",
         "MBASoftware": "MBA in Software Engineering (In Progress)",
-        "MBACyber": "MBA in Cybersecurity (In Progress)",
+        "MBADatabase": "MBA in Database Administration (In Progress)",
         "Complementary": "Complementary Training",
         "Years": {
           "ADS": "2024 - 2026 • Wyden",
           "MBASoftware": "2026 - 2027 • FAMEF",
-          "MBACyber": "2026 - 2027 • FAMEF",
+          "MBADatabase": "2026 - 2027 • FAMEF",
           "Complementary": "2022 - 2026"
         }
       },
       "Experience": {
+        "DiverseDev": "DiverseDev - Practical AI Development Program",
+        "CodingTank": "Coding Tank DiverseDEV 2026 (JavaScript)",
         "Automation": "Automation Developer & Operations",
         "Assistant": "Commercial & Operations Assistant",
         "TechLead": "Front-End Tech Lead (Volunteer Squad)",
         "JuniorSkillLabs": "Volunteer Front-End Developer",
         "JuniorOrganize": "Front-End Developer (Angular)",
         "Years": {
+          "DiverseDev": "Nov 2026 - Mar 2027 (In Progress)",
+          "CodingTank": "Oct 2026",
           "Automation": "Nov 2024 - Jun 2026",
           "Assistant": "May 2018 - Jun 2026",
           "TechLead": "Jan 2024 - Jun 2024",
@@ -143,13 +151,6 @@
           "JuniorOrganize": "Dec 2022 - Feb 2023"
         }
       }
-    },
-    "Skills": {
-      "Languages": "Languages: TypeScript, JavaScript, Python, SQL",
-      "Frontend": "Front-end: React 19, Next.js, Tailwind CSS, Radix UI, Zustand",
-      "Backend": "Back-end: Node.js, NestJS, Fastify, RESTful APIs, WebSockets",
-      "Automation": "Automation & RPA: Python, Pandas, Regex, BeautifulSoup, Playwright",
-      "DatabaseDevOps": "Databases & DevOps: PostgreSQL, Prisma ORM, Docker, Git, CI/CD"
     },
     "Projects": {
       "Aparatus": "Full-stack web platform built with Next.js 16, React 19, TypeScript, Tailwind v4, and Prisma 7 with PostgreSQL. Features modern authentication (better-auth), responsive analytics dashboard, and modular architecture.",

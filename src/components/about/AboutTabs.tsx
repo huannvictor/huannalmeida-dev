@@ -136,66 +136,48 @@ export default function AboutTabs({
 					</TabsContent>
 					{/** SKILLS */}
 					<TabsContent value="skills">
-						<div className="text-center lg:text-left">
-							<h3 className="h3 mb-8">{tabsSkills.title}</h3>
-							{skillData.map((section) => {
-								const isTools = section.data.some(item => 'imgPath' in item);
-
-								if (!isTools) {
-									return (
-										<div className="mb-16" key={uuidv4()}>
-											<h4 className="mb-2 text-xl font-semibold">
-												{tabsSkills.skills}
-											</h4>
-											<div className="mb-4 border-b border-border" />
-											<div className="mx-auto text-zinc-400 text-left space-y-2 md:text-center lg:mx-0 lg:text-left">
-												{section.data.map((item) => {
-													const { name } = item as Skill;
-													return (
-														<p
-															key={uuidv4()}
-															className="text-base font-medium md:text-lg"
-														>
-															{name}
-														</p>
-													);
-												})}
-											</div>
-										</div>
-									);
-								} else {
-									return (
-										<div key={uuidv4()}>
-											<h4 className="mb-2 text-xl font-semibold lg:text-left">
-												{tabsSkills.tools}
-											</h4>
-											<div className="mb-4 border-b border-border" />
-											<div className="flex justify-center gap-x-8 lg:justify-start">
-												{section.data.map((item) => {
-													const { imgPath, tool } = item as Tool;
-													return (
-														<HoverCard key={uuidv4()}>
-															<div>
-																<HoverCardTrigger asChild>
-																	<Image
-																		src={imgPath}
-																		width={48}
-																		height={48}
-																		alt={tool}
-																	/>
-																</HoverCardTrigger>
-																<HoverCardContent className="w-fit dark:bg-zinc-700/50 bg-zinc-100/50">
-																	<p className="text-xs text-zinc-400">{tool}</p>
-																</HoverCardContent>
-															</div>
-														</HoverCard>
-													);
-												})}
-											</div>
-										</div>
-									);
-								}
-							})}
+						<div className="text-center lg:text-left max-w-xl">
+							<div className="mb-12">
+								<h3 className="h3 mb-4">{tabsSkills.title}</h3>
+								{tabsSkills.content.map((paragraph) => (
+									<p
+										className="paragraph mx-auto max-w-xl lg:mx-0"
+										key={uuidv4()}
+									>
+										{paragraph}
+									</p>
+								))}
+							</div>
+							{skillData.map((section) => (
+								<div key={uuidv4()}>
+									<h4 className="mb-2 text-xl font-semibold lg:text-left">
+										{tabsSkills.tools}
+									</h4>
+									<div className="mb-4 border-b border-border" />
+									<div className="flex justify-center gap-x-8 lg:justify-start">
+										{section.data.map((item) => {
+											const { imgPath, tool } = item as Tool;
+											return (
+												<HoverCard key={uuidv4()}>
+													<div>
+														<HoverCardTrigger asChild>
+															<Image
+																src={imgPath}
+																width={48}
+																height={48}
+																alt={tool}
+															/>
+														</HoverCardTrigger>
+														<HoverCardContent className="w-fit dark:bg-zinc-700/50 bg-zinc-100/50">
+															<p className="text-xs text-zinc-400">{tool}</p>
+														</HoverCardContent>
+													</div>
+												</HoverCard>
+											);
+										})}
+									</div>
+								</div>
+							))}
 						</div>
 					</TabsContent>
 				</div>

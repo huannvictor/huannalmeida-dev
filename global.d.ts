@@ -99,7 +99,7 @@ declare global {
 
 	interface tabsSkills {
 		title: string;
-		skills: string;
+		content: string[];
 		tools: string;
 	}
 
@@ -122,7 +122,7 @@ declare global {
 		};
 		tabsSkills: {
 			title: string;
-			skills: string;
+			content: string[];
 			tools: string;
 		};
 	}

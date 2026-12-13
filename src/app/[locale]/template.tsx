@@ -1,10 +1,14 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { FC, ReactNode } from "react";
+import { type FC, type ReactNode, useEffect, useState } from "react";
 
 // HOOKS
 import useScrollProgress from "@/hooks/useScrollProgress";
+import {
+	clearLocaleTransition,
+	isLocaleTransitionPending,
+} from "@/lib/localeTransition";
 
 interface TemplateProps {
 	children: ReactNode;
@@ -18,14 +22,25 @@ const variants: Variants = {
 
 const Template: FC<TemplateProps> = ({ children }) => {
 	const completion = useScrollProgress();
+	const [skipFade] = useState(() => isLocaleTransitionPending());
+
+	useEffect(() => {
+		if (skipFade) {
+			clearLocaleTransition();
+		}
+	}, [skipFade]);
 
 	return (
 		<>
 			<motion.main
 				variants={variants}
-				initial="hidden"
+				initial={skipFade ? false : "hidden"}
 				animate="enter"
-				transition={{ type: "tween", ease: "linear", delay: 0.2, duration: 0.4 }}
+				transition={
+					skipFade
+						? { duration: 0 }
+						: { type: "tween", ease: "linear", delay: 0.2, duration: 0.4 }
+				}
 			>
 				{children}
 			</motion.main>

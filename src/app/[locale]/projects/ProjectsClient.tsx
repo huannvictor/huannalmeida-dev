@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { v4 as uuidv4 } from "uuid";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getPreservedTab, setPreservedTab } from "@/lib/localeTransition";
 import ProjectCard from "@/src/components/ProjectCard";
 
 interface ProjectsClientProps {
@@ -12,29 +12,36 @@ interface ProjectsClientProps {
 }
 
 export default function ProjectsClient({ projects, allAreasLabel }: ProjectsClientProps) {
-	const [techArea, setTechArea] = useState(allAreasLabel);
-
 	const techAreas = [
-		allAreasLabel,
+		"all",
 		...new Set(projects.map((item) => item.techArea)),
 	];
 
+	const [techArea, setTechArea] = useState(() => {
+		const saved = getPreservedTab("projects", "all");
+		return techAreas.includes(saved) ? saved : "all";
+	});
+
+	function handleAreaChange(value: string) {
+		setTechArea(value);
+		setPreservedTab("projects", value);
+	}
+
 	const filteredProjects = projects.filter((project) => {
-		return techArea === allAreasLabel ? project : project.techArea === techArea;
+		return techArea === "all" ? true : project.techArea === techArea;
 	});
 
 	return (
-		<Tabs defaultValue={techArea} className="mb-24 xl:mb-48">
+		<Tabs value={techArea} onValueChange={handleAreaChange} className="mb-24 xl:mb-48">
 			<TabsList className="mx-auto mb-12 grid size-fit dark:border-none md:flex md:border lg:max-w-160">
 				{techAreas.map((area) => {
 					return (
 						<TabsTrigger
 							className="w-40.5 capitalize md:w-auto"
-							key={uuidv4()}
+							key={area}
 							value={area}
-							onClick={() => setTechArea(area)}
 						>
-							{area}
+							{area === "all" ? allAreasLabel : area}
 						</TabsTrigger>
 					);
 				})}
@@ -43,7 +50,7 @@ export default function ProjectsClient({ projects, allAreasLabel }: ProjectsClie
 			<div className="grid grid-cols-1 gap-4 text-lg lg:grid-cols-3 xl:mt-8">
 				{filteredProjects.map((project) => {
 					return (
-						<TabsContent value={techArea} key={uuidv4()}>
+						<TabsContent value={techArea} key={project.name}>
 							<ProjectCard
 								category={project.category}
 								techArea={project.techArea}

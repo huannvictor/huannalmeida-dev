@@ -1,6 +1,8 @@
+"use client";
+
 import { Briefcase, GraduationCap } from "lucide-react";
 import Image from "next/image";
-import { v4 as uuidv4 } from "uuid";
+import { useState } from "react";
 
 import {
 	HoverCard,
@@ -8,6 +10,7 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getPreservedTab, setPreservedTab } from "@/lib/localeTransition";
 
 interface AboutTabsProps {
 	triggers: TabsTriggersProps[];
@@ -30,15 +33,27 @@ export default function AboutTabs({
 	tabsQualifications,
 	tabsSkills,
 }: AboutTabsProps) {
+	const [activeTab, setActiveTab] = useState(() => {
+		const saved = getPreservedTab("about", "personal");
+		return triggers.some((trigger) => trigger.value === saved)
+			? saved
+			: "personal";
+	});
+
+	function handleTabChange(value: string) {
+		setActiveTab(value);
+		setPreservedTab("about", value);
+	}
+
 	return (
 		<div className="flex-1">
-			<Tabs defaultValue="personal">
+			<Tabs value={activeTab} onValueChange={handleTabChange}>
 				<TabsList className="w-full lg:max-w-130 lg:grid lg:grid-cols-3">
 					{triggers.map((trigger) => (
 						<TabsTrigger
 							className="w-40.5 lg:w-auto"
 							value={trigger.value}
-							key={uuidv4()}
+							key={trigger.value}
 						>
 							{trigger.title}
 						</TabsTrigger>
@@ -50,10 +65,10 @@ export default function AboutTabs({
 					<TabsContent value="personal">
 						<div className="text-center lg:text-left max-w-xl">
 							<h3 className="h3 mb-4">{personal.title}</h3>
-							{personal.content.map((paragraph) => (
+							{personal.content.map((paragraph, index) => (
 								<p
 									className="paragraph mx-auto max-w-xl lg:mx-0"
-									key={uuidv4()}
+									key={index}
 								>
 									{paragraph}
 								</p>
@@ -63,7 +78,7 @@ export default function AboutTabs({
 								{infoData.map((item) => (
 									<div
 										className="mx-auto flex items-center justify-start gap-x-4 md:mx-24 lg:mx-0 bg-shape-color/20 p-2 rounded-2xl min-w-60 border-b-2 dark:bg-shape-color/20"
-										key={uuidv4()}
+										key={item.text}
 									>
 										<div className="text-primary">{item.icon}</div>
 										<div className="text-sm md:text-base">{item.text}</div>
@@ -78,7 +93,7 @@ export default function AboutTabs({
 								<div className="border-b border-border" />
 								<div className="text-sm md:text-base">
 									{languageSkills.options.map((lang) => (
-										<p key={uuidv4()}>{lang}</p>
+										<p key={lang}>{lang}</p>
 									))}
 								</div>
 							</div>
@@ -93,7 +108,7 @@ export default function AboutTabs({
 
 							<div className="grid gap-y-8 md:grid-cols-2">
 								{qualificationData.map((section) => (
-									<div className="flex flex-col gap-y-6" key={uuidv4()}>
+									<div className="flex flex-col gap-y-6" key={section.title}>
 										<div className="flex items-center gap-x-4 text-[22px] text-primary">
 											{section.title.toLowerCase().includes("experiência") || section.title.toLowerCase().includes("experience") ? <Briefcase /> : <GraduationCap size={28} />}
 											<h4 className="h4 font-medium capitalize">
@@ -110,7 +125,7 @@ export default function AboutTabs({
 												const { years } = item;
 
 												return (
-													<div className="group flex gap-x-8" key={uuidv4()}>
+													<div className="group flex gap-x-8" key={`${title}-${subtitle}-${years}`}>
 														<div className="relative ml-2 h-21 w-px bg-border">
 															<div className="absolute -left-1.25 size-2.75 rounded-full bg-primary transition-all duration-500 group-hover:translate-y-21" />
 														</div>
@@ -139,17 +154,17 @@ export default function AboutTabs({
 						<div className="text-center lg:text-left max-w-xl">
 							<div className="mb-12">
 								<h3 className="h3 mb-4">{tabsSkills.title}</h3>
-								{tabsSkills.content.map((paragraph) => (
+								{tabsSkills.content.map((paragraph, index) => (
 									<p
 										className="paragraph mx-auto max-w-xl lg:mx-0"
-										key={uuidv4()}
+										key={index}
 									>
 										{paragraph}
 									</p>
 								))}
 							</div>
 							{skillData.map((section) => (
-								<div key={uuidv4()}>
+								<div key={section.title}>
 									<h4 className="mb-2 text-xl font-semibold lg:text-left">
 										{tabsSkills.tools}
 									</h4>
@@ -158,7 +173,7 @@ export default function AboutTabs({
 										{section.data.map((item) => {
 											const { imgPath, tool } = item as Tool;
 											return (
-												<HoverCard key={uuidv4()}>
+												<HoverCard key={tool}>
 													<div>
 														<HoverCardTrigger asChild>
 															<Image

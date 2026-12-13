@@ -1,4 +1,9 @@
+"use client";
+
+import { useState } from "react";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getPreservedTab, setPreservedTab } from "@/lib/localeTransition";
 
 import ProficiencyCard from "./ProficiencyCard";
 
@@ -7,8 +12,21 @@ interface ProficiencyTabsProps {
 }
 
 export default function ProficiencyTabs({ categories }: ProficiencyTabsProps) {
+	const defaultTab = categories[0]?.id ?? "languages";
+	const [activeTab, setActiveTab] = useState(() => {
+		const saved = getPreservedTab("proficiency", defaultTab);
+		return categories.some((category) => category.id === saved)
+			? saved
+			: defaultTab;
+	});
+
+	function handleTabChange(value: string) {
+		setActiveTab(value);
+		setPreservedTab("proficiency", value);
+	}
+
 	return (
-		<Tabs defaultValue="languages" className="mx-auto max-w-5xl">
+		<Tabs value={activeTab} onValueChange={handleTabChange} className="mx-auto max-w-5xl">
 			<div className="mb-8 flex justify-center lg:mb-12">
 				<TabsList className="grid h-auto w-full max-w-3xl grid-cols-1 gap-1.5 rounded-2xl p-2 sm:grid-cols-2 lg:grid-cols-4 lg:rounded-[30px]">
 					{categories.map((category) => (

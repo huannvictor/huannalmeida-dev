@@ -1,5 +1,6 @@
 "use client";
 
+import { isLocaleTransitionPending } from "@/lib/localeTransition";
 import { usePathname } from "@/src/i18n/navigation";
 import { useEffect, useState } from "react";
 
@@ -11,18 +12,24 @@ import { Nav } from "./Nav";
 import ThemeToggler from "./ThemeToggler";
 
 export default function Header() {
-	const [header, setHeader] = useState<boolean>(false);
+	const [header, setHeader] = useState<boolean>(
+		() =>
+			typeof window !== "undefined" &&
+			isLocaleTransitionPending() &&
+			window.scrollY > 50
+	);
 	const pathname: string = usePathname();
 	const isHome = pathname === "/" || pathname === "/pt" || pathname === "/en";
 
-	const scrollHandler = () => {
-		window.scrollY > 50 ? setHeader(true) : setHeader(false);
-	};
-
 	useEffect(() => {
+		const scrollHandler = () => {
+			setHeader(window.scrollY > 50);
+		};
+
+		scrollHandler();
 		window.addEventListener("scroll", scrollHandler);
 		return () => window.removeEventListener("scroll", scrollHandler);
-	});
+	}, []);
 
 	return (
 		<header

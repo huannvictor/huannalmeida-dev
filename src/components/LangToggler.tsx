@@ -1,7 +1,9 @@
 "use client";
 
+import { useTransition } from "react";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
 import { Locale } from "@/src/i18n/routing";
+import { markLocaleTransition } from "@/lib/localeTransition";
 import { useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 
@@ -18,16 +20,20 @@ export default function LangToggler() {
 	const locale = useLocale();
 	const pathname = usePathname();
 	const params = useParams();
+	const [isPending, startTransition] = useTransition();
 
 	const nextLocale = locale === "pt" ? "en" : "pt";
 
 	function changeLocale() {
-		router.replace(
-			// @ts-expect-error -- TypeScript will validate that only known `params`
-			// are used in combination with a given `pathname`.
-			{ pathname, params },
-			{ locale: nextLocale as Locale }
-		);
+		markLocaleTransition();
+		startTransition(() => {
+			router.replace(
+				// @ts-expect-error -- TypeScript will validate that only known `params`
+				// are used in combination with a given `pathname`.
+				{ pathname, params },
+				{ locale: nextLocale as Locale, scroll: false }
+			);
+		});
 	}
 
 	return (
@@ -38,6 +44,7 @@ export default function LangToggler() {
 						variant="outline"
 						size="icon"
 						onClick={changeLocale}
+						disabled={isPending}
 						className="relative"
 					>
 						<LanguagesIcon className="size-5" />
